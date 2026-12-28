@@ -1,5 +1,6 @@
 /* Language switch. The page ships in English so it still reads fine
-   with JavaScript off; Russian is swapped in from this dictionary. */
+   with JavaScript off; Russian and Spanish are swapped in from this
+   dictionary. */
 
 const STRINGS = {
   en: {
@@ -59,6 +60,35 @@ const STRINGS = {
     "connect.title": "Заходите в гости",
     "connect.sub": "Буду очень рада, если попробуете и поделитесь впечатлениями.",
     "foot": "Сделано Кристиной Ступниковой"
+  },
+  es: {
+    "doc.title": "Kristina Stupnikova — Desarrolladora indie de iOS",
+    "nav.apps": "Apps",
+    "nav.about": "Sobre mí",
+    "nav.contact": "Contacto",
+    "lang.group": "Idioma",
+    "hero.note": "Hola, me alegra que estés aquí",
+    "hero.first": "Kristina",
+    "hero.role": "Desarrolladora indie de iOS",
+    "hero.tagline": "Hago apps pequeñas para problemas que de verdad me importan.",
+    "social.contact": "Escríbeme",
+    "apps.title": "Mis apps",
+    "formora.sub": "Seguimiento corporal inteligente",
+    "formora.note": "La báscula no lo cuenta todo",
+    "formora.text": "Como mujer, sé cuánto puede cambiar nuestro cuerpo en un mes y lo fácil que es disgustarse por un número en la báscula.",
+    "formora.text2": "Registra tu peso, tus medidas y tus fotos de progreso, y descubre los cambios que la báscula no siempre muestra. También sirve para hombres: solo tienes que dejar desactivado el ciclo.",
+    "formora.siteAria": "Formora — sitio web",
+    "medistory.sub": "Todo lo que tu médico necesita saber",
+    "medistory.note": "Y acordarte de preguntar",
+    "medistory.text": "¿Alguna vez has ido al médico y se te ha olvidado mencionar un medicamento o preguntar algo importante? Por eso hice Medistory.",
+    "medistory.text2": "Guarda tu información de salud y tus preguntas en un solo lugar y llega a la consulta con todo preparado. Enseña el resumen en el móvil o expórtalo en PDF en el idioma de tu médico. Todo se queda en tu dispositivo.",
+    "medistory.siteAria": "Medistory — sitio web",
+    "cta.download": "Descargar en el",
+    "about.title": "Sobre mí",
+    "about.text": "Soy Kristina. Todo en estas apps lo ha hecho una sola persona: el diseño, el código, la página del App Store y las respuestas al soporte. Si algo no funciona, le estás escribiendo a quien lo rompió.",
+    "connect.title": "Pasa a saludar",
+    "connect.sub": "Me encantaría que las probaras y me contaras qué tal.",
+    "foot": "Hecho por Kristina Stupnikova"
   }
 };
 
@@ -85,7 +115,13 @@ function pickInitialLang() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && STRINGS[saved]) return saved;
   } catch (e) { /* private mode — fall through to the browser's guess */ }
-  return (navigator.language || "en").toLowerCase().startsWith("ru") ? "ru" : "en";
+  const browser = (navigator.language || "en").toLowerCase().slice(0, 2);
+  return STRINGS[browser] ? browser : "en";
+}
+
+/* data-href-es reads back as dataset.hrefEs */
+function perLang(prefix, lang) {
+  return prefix + lang.charAt(0).toUpperCase() + lang.slice(1);
 }
 
 function applyLang(lang) {
@@ -102,20 +138,21 @@ function applyLang(lang) {
     const value = dict[el.dataset.i18nLabel];
     if (value != null) el.setAttribute("aria-label", value);
   }
-  // Instagram and the App Store links differ per language: a separate
-  // account, and a ct= campaign token so App Store Connect can tell the
-  // two audiences apart. The English URL stays in href so the links
-  // still work with JavaScript off.
-  for (const el of document.querySelectorAll("[data-href-ru]")) {
-    const url = lang === "ru" ? el.dataset.hrefRu : el.dataset.hrefEn;
+  // Links differ per language: a separate Instagram account, a ct=
+  // campaign token so App Store Connect can tell the audiences apart, and
+  // the app sites opened in the visitor's language. A language without
+  // its own data-href-* gets the English link; the English URL also stays
+  // in href so the links still work with JavaScript off.
+  for (const el of document.querySelectorAll("[data-href-en]")) {
+    const url = el.dataset[perLang("href", lang)] || el.dataset.hrefEn;
     if (url) el.setAttribute("href", url);
   }
 
   // Screenshots follow the language too — a Russian visitor should see
   // the Russian app. Both sets are cropped to the same shape, so the
   // swap cannot shift the layout.
-  for (const img of document.querySelectorAll("[data-src-ru]")) {
-    const src = lang === "ru" ? img.dataset.srcRu : img.dataset.srcEn;
+  for (const img of document.querySelectorAll("[data-src-en]")) {
+    const src = img.dataset[perLang("src", lang)] || img.dataset.srcEn;
     if (src && img.getAttribute("src") !== src) img.setAttribute("src", src);
   }
 
