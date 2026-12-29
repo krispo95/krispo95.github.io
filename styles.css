@@ -345,7 +345,7 @@ main {
 
 .card__text { margin: 16px 0 0; color: var(--muted); }
 
-.card__actions { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+.card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
 
 .appstore {
   display: inline-flex;
@@ -367,18 +367,30 @@ main {
 .appstore strong { font-size: 17.5px; font-weight: 600; letter-spacing: -.01em; }
 
 .ghost {
-  display: grid;
-  place-items: center;
-  width: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   height: 44px;
+  padding: 0 16px 0 18px;
   border-radius: 999px;
+  font: 600 14px/1 var(--font-body);
+  text-decoration: none;
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--text);
   box-shadow: var(--shadow-sm), var(--lit);
   transition: transform .18s ease, box-shadow .18s ease;
 }
-.ghost svg { width: 19px; height: 19px; }
+.ghost svg { width: 17px; height: 17px; flex: none; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .ghost:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .ghost:active { transform: translateY(0) scale(.96); }
 

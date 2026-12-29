@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kristina Stupnikova — Indie iOS developer</title>
-<meta name="description" content="Indie iOS developer. I build small apps that solve problems I actually care about — Formora, a body tracker, and Medistory, for your medical history.">
+<title>Kristina Stupnikova — Independent iOS developer</title>
+<meta name="description" content="Independent iOS developer. I build apps for everyday problems: Formora, a body progress tracker, and Medistory, which helps you prepare for doctor's appointments.">
 <meta name="theme-color" content="#FAF7F4">
 <meta name="color-scheme" content="light">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kristina Stupnikova — Indie iOS developer">
-<meta property="og:description" content="I build small apps that solve problems I actually care about.">
+<meta property="og:title" content="Kristina Stupnikova — Independent iOS developer">
+<meta property="og:description" content="I build apps for everyday problems, inspired by my own experiences.">
 <meta property="og:image" content="https://krispo95.github.io/assets/og.png?v=7">
 <meta property="og:url" content="https://krispo95.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Playfair+Display:wght@500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -63,7 +63,7 @@
 
 <header class="topbar">
   <a class="mark" href="#top" aria-label="Kristina Stupnikova">KS<span>.</span></a>
-  <nav class="nav" aria-label="Sections">
+  <nav class="nav" data-i18n-label="nav.group" aria-label="Sections">
     <a href="#apps" data-i18n="nav.apps">Apps</a>
     <a href="#about" data-i18n="nav.about">About</a>
     <a href="#connect" data-i18n="nav.contact">Contact</a>
@@ -90,8 +90,8 @@
 
     <div class="hero__text">
     <h1 class="hero__name" data-i18n="hero.first">Kristina</h1>
-    <p class="hero__role" data-i18n="hero.role">Indie iOS developer</p>
-    <p class="hero__tagline" data-i18n="hero.tagline">I build small apps that solve problems I actually care about.</p>
+    <p class="hero__role" data-i18n="hero.role">Independent iOS developer</p>
+    <p class="hero__tagline" data-i18n="hero.tagline">I build apps for everyday problems, inspired by my own experiences.</p>
 
     <ul class="socials">
       <li><a href="https://www.instagram.com/krispo_moments" data-href-en="https://www.instagram.com/krispo_moments" data-href-ru="https://www.instagram.com/life_of_krispo" target="_blank" rel="me noopener"><span class="socials__tile"><svg aria-hidden="true"><use href="#i-instagram"/></svg></span>Instagram</a></li>
@@ -109,18 +109,19 @@
       <img class="card__icon" src="assets/formora-icon.webp?v=7" alt="" width="256" height="256" loading="lazy" decoding="async">
       <div>
         <h3 class="card__name">Formora</h3>
-        <p class="card__sub" data-i18n="formora.sub">A smart body tracker</p>
+        <p class="card__sub" data-i18n="formora.sub">Body progress tracker</p>
       </div>
-      <p class="card__note" data-i18n="formora.note">The scale isn't the whole story</p>
+      <p class="card__note" data-i18n="formora.note">Progress is more than a number on the scale</p>
     </div>
-    <p class="card__text" data-i18n="formora.text">As a woman, I know how much our bodies can change over a month and how easy it is to get upset by a number on the scale.</p>
-    <p class="card__text" data-i18n="formora.text2">Track your weight, measurements and progress photos, and see changes the scale doesn't always show. It works for men too. Just leave the cycle feature off.</p>
+    <p class="card__text" data-i18n="formora.text">I wanted a better way to understand changes in my body, especially throughout my menstrual cycle.</p>
+    <p class="card__text" data-i18n="formora.text2">With Formora, you can track your weight, body measurements and progress photos together. Cycle tracking is optional, so you can choose what is relevant to you.</p>
     <div class="card__actions">
       <a class="appstore" href="https://apps.apple.com/app/apple-store/id6781046163?pt=129030541&amp;ct=inst_header_en&amp;mt=8" data-href-en="https://apps.apple.com/app/apple-store/id6781046163?pt=129030541&amp;ct=inst_header_en&amp;mt=8" data-href-ru="https://apps.apple.com/app/apple-store/id6781046163?pt=129030541&amp;ct=inst_header_ru&amp;mt=8" data-href-es="https://apps.apple.com/app/apple-store/id6781046163?pt=129030541&amp;ct=inst_header_es&amp;mt=8" target="_blank" rel="noopener">
         <svg aria-hidden="true"><use href="#i-apple"/></svg>
         <span><small data-i18n="cta.download">Download on the</small><strong>App Store</strong></span>
       </a>
-      <a class="ghost" href="https://krispo95.github.io/formora-site/?lang=en" data-href-en="https://krispo95.github.io/formora-site/?lang=en" data-href-ru="https://krispo95.github.io/formora-site/?lang=ru" data-href-es="https://krispo95.github.io/formora-site/?lang=es" target="_blank" rel="noopener" data-i18n-label="formora.siteAria" aria-label="Formora — website">
+      <a class="ghost" href="https://krispo95.github.io/formora-site/?lang=en" data-href-en="https://krispo95.github.io/formora-site/?lang=en" data-href-ru="https://krispo95.github.io/formora-site/?lang=ru" data-href-es="https://krispo95.github.io/formora-site/?lang=es" target="_blank" rel="noopener" >
+        <span data-i18n="cta.site">Visit website</span><span class="sr-only"> — Formora</span>
         <svg aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
     </div>
@@ -135,18 +136,18 @@
       <img class="card__icon" src="assets/medistory-icon.webp?v=7" alt="" width="256" height="256" loading="lazy" decoding="async">
       <div>
         <h3 class="card__name">Medistory</h3>
-        <p class="card__sub" data-i18n="medistory.sub">Everything your doctor needs to know</p>
+        <p class="card__sub" data-i18n="medistory.sub">Prepare for your next doctor's appointment</p>
       </div>
-      <p class="card__note" data-i18n="medistory.note">And remember to ask</p>
     </div>
-    <p class="card__text" data-i18n="medistory.text">Have you ever gone to the doctor and forgotten to mention a medication or ask something important? That's why I made Medistory.</p>
-    <p class="card__text" data-i18n="medistory.text2">Keep your health information and questions in one place, and come prepared. Show the summary on your phone or export it as a PDF in your doctor's language. Everything stays on your device.</p>
+    <p class="card__text" data-i18n="medistory.text">Keep your health history, medications and questions in one place.</p>
+    <p class="card__text" data-i18n="medistory.text2">Medistory helps you prepare a summary to show your doctor on your phone or share as a PDF, with a translation option if you speak different languages. Your medical records are stored on your device.</p>
     <div class="card__actions">
       <a class="appstore" href="https://apps.apple.com/app/apple-store/id6797866671?pt=129030541&amp;ct=inst_header_en&amp;mt=8" data-href-en="https://apps.apple.com/app/apple-store/id6797866671?pt=129030541&amp;ct=inst_header_en&amp;mt=8" data-href-ru="https://apps.apple.com/app/apple-store/id6797866671?pt=129030541&amp;ct=inst_header_ru&amp;mt=8" data-href-es="https://apps.apple.com/app/apple-store/id6797866671?pt=129030541&amp;ct=inst_header_es&amp;mt=8" target="_blank" rel="noopener">
         <svg aria-hidden="true"><use href="#i-apple"/></svg>
         <span><small data-i18n="cta.download">Download on the</small><strong>App Store</strong></span>
       </a>
-      <a class="ghost" href="https://krispo95.github.io/medistory-site/en/" data-href-en="https://krispo95.github.io/medistory-site/en/" data-href-ru="https://krispo95.github.io/medistory-site/" data-href-es="https://krispo95.github.io/medistory-site/es/" target="_blank" rel="noopener" data-i18n-label="medistory.siteAria" aria-label="Medistory — website">
+      <a class="ghost" href="https://krispo95.github.io/medistory-site/en/" data-href-en="https://krispo95.github.io/medistory-site/en/" data-href-ru="https://krispo95.github.io/medistory-site/" data-href-es="https://krispo95.github.io/medistory-site/es/" target="_blank" rel="noopener" >
+        <span data-i18n="cta.site">Visit website</span><span class="sr-only"> — Medistory</span>
         <svg aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
     </div>
@@ -158,14 +159,14 @@
 
   <section class="about" id="about">
     <h2 class="section-title section-title--flush" data-i18n="about.title">About me</h2>
-    <p data-i18n="about.text">I'm Kristina. Everything in these apps was made by one person: the design, the code, the App Store page, the replies to support mail. If something is broken, you are writing to the person who broke it.</p>
+    <p data-i18n="about.text">I'm a software engineer and independent iOS developer. I design and develop Formora and Medistory, and handle support myself. Feedback from people who use my apps helps me decide what to improve next.</p>
   </section>
 
   <section class="connect" id="connect">
     <p class="connect__head">
       <svg class="connect__heart" aria-hidden="true"><use href="#i-heart"/></svg>
       <strong data-i18n="connect.title">Come say hi</strong>
-      <span data-i18n="connect.sub">I'd be really glad if you tried them and told me how it went.</span>
+      <span data-i18n="connect.sub">I'd love to hear what you think. If you've tried one of my apps or have a suggestion, feel free to get in touch.</span>
     </p>
     <ul class="socials socials--compact">
       <li><a href="https://www.instagram.com/krispo_moments" data-href-en="https://www.instagram.com/krispo_moments" data-href-ru="https://www.instagram.com/life_of_krispo" target="_blank" rel="noopener"><span class="socials__tile"><svg aria-hidden="true"><use href="#i-instagram"/></svg></span>Instagram</a></li>
@@ -179,6 +180,6 @@
 
 <footer class="foot"><span data-i18n="foot">Made by Kristina Stupnikova</span> ♡</footer>
 
-<script src="app.js?v=9" defer></script>
+<script src="app.js?v=10" defer></script>
 </body>
 </html>
